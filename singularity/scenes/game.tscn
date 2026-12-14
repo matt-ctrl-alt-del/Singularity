@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dyn3cx81xbdyd"]
+
+[ext_resource type="Script" uid="uid://01j2gbybswxc" path="res://scripts/game.gd" id="1_uwrxv"]
+
+[node name="game" type="Node2D" unique_id=834486984]
+script = ExtResource("1_uwrxv")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=210428025]

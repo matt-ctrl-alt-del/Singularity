@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bq8urncd6rbcl"]
+
+[ext_resource type="Script" uid="uid://7yhbfav4iacp" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qhqgy"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[node name="player" type="CharacterBody2D" unique_id=1286613055]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=986884348]
+shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711630362]
+sprite_frames = SubResource("SpriteFrames_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=9969806]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1759180469]
+process_material = SubResource("ParticleProcessMaterial_qhqgy")
