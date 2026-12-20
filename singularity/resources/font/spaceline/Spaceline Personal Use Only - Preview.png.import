@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jw5yekvancu4"
-path="res://.godot/imported/Spaceline Personal Use Only - Preview.png-3b8f2893e80560def4ef594c69f401fb.ctex"
+path="res://.godot/imported/Spaceline Personal Use Only - Preview.png-a6cf07fd46c038333673cad8665e1416.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/spaceline/Spaceline Personal Use Only - Preview.png"
-dest_files=["res://.godot/imported/Spaceline Personal Use Only - Preview.png-3b8f2893e80560def4ef594c69f401fb.ctex"]
+source_file="res://resources/font/spaceline/Spaceline Personal Use Only - Preview.png"
+dest_files=["res://.godot/imported/Spaceline Personal Use Only - Preview.png-a6cf07fd46c038333673cad8665e1416.ctex"]
 
 [params]
 

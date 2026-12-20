@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://djmlcuxxq1y7"
-path="res://.godot/imported/Spaceline PersonalUseOnly.ttf-17613b9748af7473c251769d87930f00.fontdata"
+path="res://.godot/imported/Spaceline PersonalUseOnly.ttf-0850971806f5639420dec251cb9bf277.fontdata"
 
 [deps]
 
-source_file="res://sprites/spaceline/Spaceline PersonalUseOnly.ttf"
-dest_files=["res://.godot/imported/Spaceline PersonalUseOnly.ttf-17613b9748af7473c251769d87930f00.fontdata"]
+source_file="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf"
+dest_files=["res://.godot/imported/Spaceline PersonalUseOnly.ttf-0850971806f5639420dec251cb9bf277.fontdata"]
 
 [params]
 
