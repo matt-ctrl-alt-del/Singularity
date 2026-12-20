@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://dyn3cx81xbdyd"]
 
 [ext_resource type="Script" uid="uid://01j2gbybswxc" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cvg07aw71uke5" path="res://scenes/map.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bq8urncd6rbcl" path="res://scenes/player.tscn" id="3_lbhrr"]
 
 [node name="game" type="Node2D" unique_id=834486984]
 script = ExtResource("1_uwrxv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=210428025]
+
+[node name="map" parent="." unique_id=1955582401 instance=ExtResource("2_lnu2h")]
+
+[node name="player" parent="." unique_id=1286613055 instance=ExtResource("3_lbhrr")]
+position = Vector2(73, 25)
