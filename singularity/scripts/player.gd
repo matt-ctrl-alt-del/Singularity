@@ -62,17 +62,13 @@ func respawn():
 func play_intro():
 	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
-	$Camera2D.zoom = Vector2.ONE * 2
+	$Camera2D.zoom = Vector2.ONE * 2.25
 	await get_tree().create_timer(1.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 1
+	$Camera2D.zoom = Vector2.ONE * 1.5
 	await get_tree().create_timer(1.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 0.5
+	$Camera2D.zoom = Vector2.ONE * 2.25
 	await get_tree().create_timer(1.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 1
-	await get_tree().create_timer(0.5).timeout
-	$Camera2D.zoom = Vector2.ONE * 2
-	await get_tree().create_timer(0.5).timeout
-	$Camera2D.zoom = Vector2.ONE * 3
-	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 3.0
+	await get_tree().create_timer(1.0).timeout
 	get_tree().paused = false
 	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT

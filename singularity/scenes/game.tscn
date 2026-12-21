@@ -5,6 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://cvg07aw71uke5" path="res://scenes/map.tscn" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://c6licaj7yqrws" path="res://scripts/sub_viewport.gd" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://bq8urncd6rbcl" path="res://scenes/player.tscn" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dymjw67ky64lc" path="res://scenes/touch_controls.tscn" id="4_p57ef"]
+[ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="5_vtaks"]
+[ext_resource type="PackedScene" uid="uid://ckgpgrrk8xqow" path="res://scenes/pause_menu.tscn" id="6_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://dh4jgcujc11f6" path="res://scenes/pressure_plate.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://dm3br3y5qvul2" path="res://scenes/door.tscn" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://gljfev6bvqug" path="res://sprites/terminal.png" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://bek8vrrei0ox" path="res://scenes/waypoint_marker.tscn" id="11_dinhu"]
 
 [sub_resource type="Gradient" id="Gradient_lbhrr"]
 offsets = PackedFloat32Array(0.18023255, 0.74418604)
@@ -20,6 +27,52 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
 size = Vector2(831, 100)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(27, 3)
+
+[sub_resource type="Animation" id="Animation_gee14"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1912, 56)]
+}
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+resource_name = "open_door"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1912, 56), Vector2(1912, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtaks"]
+_data = {
+&"RESET": SubResource("Animation_gee14"),
+&"open_door": SubResource("Animation_0tnpc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnpc"]
+size = Vector2(64.00006, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
+size = Vector2(478, 156)
+
 [node name="game" type="Node2D" unique_id=834486984]
 script = ExtResource("1_uwrxv")
 
@@ -28,6 +81,7 @@ script = ExtResource("1_uwrxv")
 [node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("2_lbhrr")]
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1970973199]
+visible = false
 offset_left = 922.0
 offset_top = 27.0
 offset_right = 1434.0
@@ -36,11 +90,29 @@ offset_bottom = 539.0
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=711954254]
 handle_input_locally = false
 size = Vector2i(200, 100)
-render_target_update_mode = 4
+render_target_update_mode = 0
 script = ExtResource("3_iywne")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=749293890]
 zoom = Vector2(0.5, 0.5)
+
+[node name="TouchControls" parent="CanvasLayer" unique_id=592206464 instance=ExtResource("4_p57ef")]
+
+[node name="DiedLabel" type="Label" parent="CanvasLayer" unique_id=1252242180]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -106.5
+offset_right = 106.5
+offset_bottom = 59.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_vtaks")
+theme_override_font_sizes/font_size = 46
+text = "You died."
+horizontal_alignment = 1
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=180716869 instance=ExtResource("6_kvpfn")]
 
 [node name="map" parent="." unique_id=1955582401 instance=ExtResource("2_lnu2h")]
 
@@ -79,5 +151,61 @@ z_index = 5
 position = Vector2(219.5, 23)
 shape = SubResource("RectangleShape2D_iywne")
 
+[node name="Pressure_plates" type="Node2D" parent="." unique_id=1617975671]
+
+[node name="Pressure_plate" parent="Pressure_plates" unique_id=1926350250 instance=ExtResource("7_u5sy4")]
+position = Vector2(1834, 104)
+
+[node name="area_plate1" type="Area2D" parent="Pressure_plates/Pressure_plate" unique_id=2003783235]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pressure_plates/Pressure_plate/area_plate1" unique_id=1807644361]
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[node name="Doors" type="Node2D" parent="." unique_id=795861487]
+
+[node name="door" parent="Doors" unique_id=1441176286 instance=ExtResource("8_gee14")]
+position = Vector2(1912, 56)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Doors/door" unique_id=351812318]
+libraries/ = SubResource("AnimationLibrary_vtaks")
+
+[node name="Waypoint_Marker" parent="Doors/door" unique_id=1322122296 instance=ExtResource("11_dinhu")]
+z_index = 5
+
+[node name="Terminal" type="Node2D" parent="." unique_id=877614133]
+position = Vector2(2570, 67)
+
+[node name="Terminal1" type="Sprite2D" parent="Terminal" unique_id=1259864871]
+position = Vector2(8, 16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_0tnpc")
+
+[node name="area_terminal1" type="Area2D" parent="Terminal/Terminal1" unique_id=1517130569]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terminal/Terminal1/area_terminal1" unique_id=1535604631]
+position = Vector2(2.666504, 2)
+shape = SubResource("RectangleShape2D_0tnpc")
+
+[node name="Waypoint_Marker" parent="Terminal/Terminal1" unique_id=514037589 instance=ExtResource("11_dinhu")]
+z_index = 5
+
+[node name="ZoomAreas" type="Node2D" parent="." unique_id=1525256157]
+
+[node name="Area1" type="Area2D" parent="ZoomAreas" unique_id=1580196219]
+position = Vector2(1153, 116)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoomAreas/Area1" unique_id=1787147225]
+position = Vector2(70, -12)
+shape = SubResource("RectangleShape2D_vtaks")
+
 [connection signal="body_entered" from="Killzones/BoundaryKillzone" to="." method="_on_boundary_killzone_body_entered"]
 [connection signal="body_entered" from="Killzones/KillzonePool1" to="." method="_on_killzone_pool_1_body_entered"]
+[connection signal="body_entered" from="Pressure_plates/Pressure_plate/area_plate1" to="." method="_on_area_plate_1_body_entered"]
+[connection signal="body_entered" from="Terminal/Terminal1/area_terminal1" to="." method="_on_area_terminal_1_body_entered"]
+[connection signal="body_entered" from="ZoomAreas/Area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_exited" from="ZoomAreas/Area1" to="." method="_on_area_1_body_exited"]

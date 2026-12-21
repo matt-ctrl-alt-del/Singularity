@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://w6d1hlyjdqd3"]
+
+[ext_resource type="PackedScene" uid="uid://dx06mpw4c3fr1" path="res://scenes/map_terminal.tscn" id="1_gxn4i"]
+[ext_resource type="Script" uid="uid://ovcnc85t1bjp" path="res://scripts/game_terminal.gd" id="1_q2q5m"]
+[ext_resource type="PackedScene" uid="uid://vovw5si1swma" path="res://scenes/player_terminal.tscn" id="2_8pxuj"]
+[ext_resource type="PackedScene" uid="uid://dymjw67ky64lc" path="res://scenes/touch_controls.tscn" id="4_t4cnt"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="5_4qj12"]
+[ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="6_lrnas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyuhx"]
+size = Vector2(14, 14)
+
+[node name="game_terminal" type="Node2D" unique_id=1556862754]
+script = ExtResource("1_q2q5m")
+
+[node name="map_terminal" parent="." unique_id=525196275 instance=ExtResource("1_gxn4i")]
+
+[node name="player_terminal" parent="." unique_id=1424088914 instance=ExtResource("2_8pxuj")]
+z_index = 2
+position = Vector2(8, 8)
+collision_layer = 5
+collision_mask = 5
+
+[node name="exit" type="Area2D" parent="." unique_id=1574956091]
+position = Vector2(437, 213)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=333611677]
+position = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_wyuhx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1611029012]
+
+[node name="TouchControls" parent="CanvasLayer" unique_id=592206464 instance=ExtResource("4_t4cnt")]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("5_4qj12")]
+
+[node name="CompletedLabel" type="Label" parent="CanvasLayer" unique_id=426545114]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("6_lrnas")
+theme_override_font_sizes/font_size = 46
+text = "Terminal Completed."
+
+[connection signal="body_entered" from="exit" to="." method="_on_exit_body_entered"]

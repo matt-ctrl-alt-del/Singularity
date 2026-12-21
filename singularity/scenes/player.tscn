@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7yhbfav4iacp" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://be18fmx7q1fmb" path="res://sprites/player/player_placeholder.png" id="2_g2els"]
+[ext_resource type="Script" uid="uid://cjdmu2xejdicg" path="res://scripts/camera_2d.gd" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
 radius = 12.0
@@ -226,6 +227,7 @@ animation = &"die"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=9969806]
 zoom = Vector2(3, 3)
+script = ExtResource("3_qhqgy")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1759180469]
 position = Vector2(0, 16)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bek8vrrei0ox"]
+
+[ext_resource type="Texture2D" uid="uid://dcuk2axak208l" path="res://sprites/ui/waypoint_marker.png" id="1_otagc"]
+[ext_resource type="Script" uid="uid://bfj8ah4gu5dr" path="res://scripts/waypoint_marker.gd" id="1_ov4de"]
+
+[node name="Waypoint_Marker" type="Sprite2D" unique_id=1322122296]
+texture = ExtResource("1_otagc")
+script = ExtResource("1_ov4de")

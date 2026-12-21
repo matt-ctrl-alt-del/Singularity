@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://vovw5si1swma"]
+
+[ext_resource type="Texture2D" uid="uid://drc5yqwfl31on" path="res://sprites/player/thewanderer.png" id="1_03kth"]
+[ext_resource type="Script" uid="uid://dvcqtxxi37nok" path="res://scripts/player_terminal.gd" id="1_g8tos"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g8tos"]
+size = Vector2(16, 16)
+
+[node name="player_terminal" type="CharacterBody2D" unique_id=1424088914]
+script = ExtResource("1_g8tos")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1142206952]
+modulate = Color(0.37254903, 0.18431373, 0.8352941, 1)
+texture = ExtResource("1_03kth")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878660676]
+shape = SubResource("RectangleShape2D_g8tos")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1586082564]
+zoom = Vector2(5, 5)
+
+[node name="left" type="RayCast2D" parent="." unique_id=708031391]
+position = Vector2(-8, 0)
+target_position = Vector2(-8, 0)
+hit_from_inside = true
+
+[node name="right" type="RayCast2D" parent="." unique_id=1618893387]
+position = Vector2(8, 0)
+target_position = Vector2(8, 0)
+hit_from_inside = true
+
+[node name="up" type="RayCast2D" parent="." unique_id=1661128223]
+position = Vector2(0, -8)
+target_position = Vector2(0, -8)
+hit_from_inside = true
+
+[node name="down" type="RayCast2D" parent="." unique_id=2101577682]
+position = Vector2(0, 8)
+target_position = Vector2(0, 8)
+hit_from_inside = true

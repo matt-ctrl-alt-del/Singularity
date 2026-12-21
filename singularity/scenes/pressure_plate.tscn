@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dh4jgcujc11f6"]
+
+[ext_resource type="Texture2D" uid="uid://d3blv6abwxtu2" path="res://sprites/player/floor_button_sheet.png" id="1_ct5vs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtofl"]
+size = Vector2(32, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r34r6"]
+atlas = ExtResource("1_ct5vs")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gubfq"]
+atlas = ExtResource("1_ct5vs")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2cdq"]
+atlas = ExtResource("1_ct5vs")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qcdmr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r34r6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gubfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2cdq")
+}],
+"loop": 0,
+"name": &"stepped_on",
+"speed": 5.0
+}]
+
+[node name="Pressure_plate" type="RigidBody2D" unique_id=1926350250]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=596164486]
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_xtofl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=918338108]
+sprite_frames = SubResource("SpriteFrames_qcdmr")
+animation = &"stepped_on"
+frame = 2
+frame_progress = 1.0

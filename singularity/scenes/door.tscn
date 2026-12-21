@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dm3br3y5qvul2"]
+
+[ext_resource type="Texture2D" uid="uid://85lshptelim6" path="res://sprites/map/tilemap_placeholder.png" id="1_hpvv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5f452"]
+size = Vector2(72, 110)
+
+[node name="door" type="StaticBody2D" unique_id=1441176286]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1428140378]
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("1_hpvv5")
+region_enabled = true
+region_rect = Rect2(224, 175, 32, 49)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1688501864]
+shape = SubResource("RectangleShape2D_5f452")
