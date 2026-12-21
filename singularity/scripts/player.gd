@@ -46,12 +46,33 @@ func frame_animation() -> String:
 	return "walk"
 
 func respawn():
+	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+	$AnimatedSprite2D.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
 	$AnimatedSprite2D.play("die")
-	$DeathAudio.playing = true
 	await $AnimatedSprite2D.animation_finished
 	$Camera2D.zoom = Vector2.ONE * 5
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, true).timeout
 	$Camera2D.zoom =  Vector2.ONE * 7
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, true).timeout
 	get_tree().paused = false
+	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().reload_current_scene()
+
+func play_intro():
+	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	$Camera2D.zoom = Vector2.ONE * 2
+	await get_tree().create_timer(1.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 1
+	await get_tree().create_timer(1.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 0.5
+	await get_tree().create_timer(1.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 1
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 2
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 3
+	await get_tree().create_timer(0.5).timeout
+	get_tree().paused = false
+	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT

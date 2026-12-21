@@ -1,6 +1,138 @@
 [gd_scene format=3 uid="uid://cp7u1bvrgbe7r"]
 
 [ext_resource type="Script" uid="uid://dk7t2n3pypir7" path="res://scripts/splash_screen.gd" id="1_n4g2v"]
+[ext_resource type="Texture2D" uid="uid://bsy6ahgidlpt6" path="res://sprites/ui/godot_splash-Sheet.png" id="2_3mj2l"]
+[ext_resource type="Texture2D" uid="uid://d0xjhpqqmids5" path="res://sprites/ui/wakeup_ver2.png" id="2_hsxvm"]
+[ext_resource type="Texture2D" uid="uid://biqvelkdb3mb2" path="res://sprites/ui/matt_not_found_splash-Sheet.png" id="3_vbcv6"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="5_vbcv6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2ut7"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5osyx"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhol4"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(2304, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4c0s"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(3456, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vob37"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(4608, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w85c8"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(5760, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lentl"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(6912, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3x6pt"]
+atlas = ExtResource("2_3mj2l")
+region = Rect2(8064, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gp4q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2ut7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5osyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4c0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vob37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w85c8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lentl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3x6pt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fal6"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvxtc"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyelg"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(2304, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ti7v"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(3456, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_os25f"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(4608, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2km5"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(5760, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s34f"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(6912, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxhxe"]
+atlas = ExtResource("3_vbcv6")
+region = Rect2(8064, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mj2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fal6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvxtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyelg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ti7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_os25f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2km5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1s34f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxhxe")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="splash_screen" type="Control" unique_id=1079694176]
 layout_mode = 3
@@ -20,3 +152,16 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Godot" type="AnimatedSprite2D" parent="ColorRect" unique_id=1413055422]
+sprite_frames = SubResource("SpriteFrames_4gp4q")
+
+[node name="Matt" type="AnimatedSprite2D" parent="ColorRect" unique_id=1322903831]
+sprite_frames = SubResource("SpriteFrames_3mj2l")
+
+[node name="Clock" type="Sprite2D" parent="ColorRect" unique_id=629947180]
+z_index = 2
+texture = ExtResource("2_hsxvm")
+
+[node name="Water_transition" parent="." unique_id=1423329326 instance=ExtResource("5_vbcv6")]
+layout_mode = 1

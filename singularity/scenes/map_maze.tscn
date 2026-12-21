@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dx06mpw4c3fr1"]
+
+[ext_resource type="Texture2D" uid="uid://yakh8sjbi1qv" path="res://sprites/map/tileset2.png" id="1_wtipe"]
+[ext_resource type="Texture2D" uid="uid://bctsn11xwcc6w" path="res://sprites/Itch.io/space_background_pack/space_background_pack/Assets/Blue Version/blue-preview.png" id="2_sfl4i"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8v4ov"]
+texture = ExtResource("1_wtipe")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2klcf"]
+sources/0 = SubResource("TileSetAtlasSource_8v4ov")
+
+[node name="map_maze" type="Node2D" unique_id=525196275]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=659900774]
+tile_set = SubResource("TileSet_2klcf")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1613926911]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=331598237]
+texture = ExtResource("2_sfl4i")

@@ -159,7 +159,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_fulsm")
 }],
 "loop": 0,
-"name": &"death",
+"name": &"die",
 "speed": 5.0
 }, {
 "frames": [{
@@ -222,7 +222,7 @@ shape = SubResource("CapsuleShape2D_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711630362]
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"walk"
+animation = &"die"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=9969806]
 zoom = Vector2(3, 3)

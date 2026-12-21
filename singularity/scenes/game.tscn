@@ -1,15 +1,83 @@
 [gd_scene format=3 uid="uid://dyn3cx81xbdyd"]
 
 [ext_resource type="Script" uid="uid://01j2gbybswxc" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://cvg07aw71uke5" path="res://scenes/map.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://c6licaj7yqrws" path="res://scripts/sub_viewport.gd" id="3_iywne"]
 [ext_resource type="PackedScene" uid="uid://bq8urncd6rbcl" path="res://scenes/player.tscn" id="3_lbhrr"]
+
+[sub_resource type="Gradient" id="Gradient_lbhrr"]
+offsets = PackedFloat32Array(0.18023255, 0.74418604)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lbhrr"]
+gradient = SubResource("Gradient_lbhrr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0cso3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(831, 100)
 
 [node name="game" type="Node2D" unique_id=834486984]
 script = ExtResource("1_uwrxv")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=210428025]
 
+[node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("2_lbhrr")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1970973199]
+offset_left = 922.0
+offset_top = 27.0
+offset_right = 1434.0
+offset_bottom = 539.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=711954254]
+handle_input_locally = false
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+script = ExtResource("3_iywne")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=749293890]
+zoom = Vector2(0.5, 0.5)
+
 [node name="map" parent="." unique_id=1955582401 instance=ExtResource("2_lnu2h")]
 
 [node name="player" parent="." unique_id=1286613055 instance=ExtResource("3_lbhrr")]
+z_index = 5
 position = Vector2(73, 25)
+collision_layer = 7
+collision_mask = 7
+
+[node name="PointLight2D" type="PointLight2D" parent="player" unique_id=733109757]
+range_layer_min = -1000
+range_layer_max = 1000
+texture = SubResource("GradientTexture2D_lbhrr")
+texture_scale = 1.5
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1569459894]
+color = Color(0.50390625, 0.50390625, 0.50390625, 1)
+
+[node name="Killzones" type="Node2D" parent="." unique_id=1563855197]
+
+[node name="BoundaryKillzone" type="Area2D" parent="Killzones" unique_id=745616831]
+position = Vector2(-49, 481)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/BoundaryKillzone" unique_id=854405673]
+shape = SubResource("WorldBoundaryShape2D_0cso3")
+
+[node name="KillzonePool1" type="Area2D" parent="Killzones" unique_id=535386176]
+position = Vector2(952, 340)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/KillzonePool1" unique_id=178237729]
+z_index = 5
+position = Vector2(219.5, 23)
+shape = SubResource("RectangleShape2D_iywne")
+
+[connection signal="body_entered" from="Killzones/BoundaryKillzone" to="." method="_on_boundary_killzone_body_entered"]
+[connection signal="body_entered" from="Killzones/KillzonePool1" to="." method="_on_killzone_pool_1_body_entered"]

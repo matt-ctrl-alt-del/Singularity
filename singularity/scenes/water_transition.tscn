@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://b00rkdb3cmqut"]
+
+[ext_resource type="Texture2D" uid="uid://bptotsusxp6mh" path="res://sprites/ui/water_transition_jumper_summer_black.png" id="1_plbnq"]
+[ext_resource type="Texture2D" uid="uid://cuo0alsac41ss" path="res://sprites/ui/water_transition_jumper_summer_final.png" id="1_wf8ch"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o2ki"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1m0j"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr2jb"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 100, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uimhc"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 150, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vf03j"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 200, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgkj3"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 250, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6ujd"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 300, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u26q8"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 350, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2rkq"]
+atlas = ExtResource("1_plbnq")
+region = Rect2(0, 400, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plbnq"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m83ob"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl3my"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 100, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xutk"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 150, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm2eu"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 200, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnltf"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 250, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw4d8"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 300, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv4on"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 350, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onhov"]
+atlas = ExtResource("1_wf8ch")
+region = Rect2(0, 400, 100, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0o2ki"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0o2ki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1m0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gr2jb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uimhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vf03j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgkj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6ujd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u26q8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2rkq")
+}],
+"loop": 0,
+"name": &"black_bg",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plbnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m83ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl3my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xutk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm2eu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnltf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw4d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv4on")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onhov")
+}],
+"loop": 0,
+"name": &"transparent_fade_in",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xutk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl3my")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m83ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plbnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm2eu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnltf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw4d8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv4on")
+}],
+"loop": 0,
+"name": &"transparent_fade_out",
+"speed": 5.0
+}]
+
+[node name="Water_transition" type="Control" unique_id=1423329326]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(11.5, 13)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=188664676]
+sprite_frames = SubResource("SpriteFrames_0o2ki")
+animation = &"transparent_fade_in"
