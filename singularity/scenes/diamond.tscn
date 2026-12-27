@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://sb8gtpoio0tp"]
+
+[ext_resource type="Texture2D" uid="uid://b8uyo6ovykv5p" path="res://sprites/items/diamond/diamond1.png" id="1_0a7ml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okr8r"]
+size = Vector2(14, 14)
+
+[node name="diamond" type="Area2D" unique_id=428558472]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1400695044]
+texture = ExtResource("1_0a7ml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1389193448]
+shape = SubResource("RectangleShape2D_okr8r")

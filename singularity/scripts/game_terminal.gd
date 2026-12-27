@@ -6,6 +6,9 @@ func _ready() -> void:
 	$CanvasLayer/Water_transition/AnimatedSprite2D.play("transparent_fade_out")
 	await $CanvasLayer/Water_transition/AnimatedSprite2D.animation_finished
 	$CanvasLayer/Water_transition.hide()
+	$CanvasLayer/StartLabel.show()
+	await get_tree().create_timer(5.0).timeout
+	$CanvasLayer/StartLabel.hide()
 
 func _process(delta: float) -> void:
 	pass

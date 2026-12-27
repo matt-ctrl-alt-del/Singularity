@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://cmdsug0hp8i2x"]
+
+[ext_resource type="Script" uid="uid://ddx3v50cg4bp7" path="res://scripts/game_2.gd" id="1_erv2c"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="2_5kdtj"]
+[ext_resource type="Script" uid="uid://c6licaj7yqrws" path="res://scripts/sub_viewport.gd" id="3_okhi1"]
+[ext_resource type="PackedScene" uid="uid://dymjw67ky64lc" path="res://scenes/touch_controls.tscn" id="4_2eeft"]
+[ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="5_v4v8k"]
+[ext_resource type="PackedScene" uid="uid://ckgpgrrk8xqow" path="res://scenes/pause_menu.tscn" id="6_oibj5"]
+[ext_resource type="PackedScene" uid="uid://bx3487g0b6k4h" path="res://scenes/tracker.tscn" id="7_deeqb"]
+[ext_resource type="PackedScene" uid="uid://cvg07aw71uke5" path="res://scenes/map.tscn" id="8_q7h7c"]
+[ext_resource type="PackedScene" uid="uid://bq8urncd6rbcl" path="res://scenes/player.tscn" id="9_1hpkv"]
+[ext_resource type="PackedScene" uid="uid://dh4jgcujc11f6" path="res://scenes/pressure_plate.tscn" id="10_yam7v"]
+[ext_resource type="PackedScene" uid="uid://dm3br3y5qvul2" path="res://scenes/door.tscn" id="11_gokrx"]
+[ext_resource type="PackedScene" uid="uid://c4rye1dmjjysk" path="res://scenes/barrel.tscn" id="13_8brng"]
+[ext_resource type="Texture2D" uid="uid://gljfev6bvqug" path="res://sprites/terminal.png" id="13_k8i0y"]
+
+[sub_resource type="Gradient" id="Gradient_lbhrr"]
+offsets = PackedFloat32Array(0.18023255, 0.74418604)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lbhrr"]
+gradient = SubResource("Gradient_lbhrr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qyh6i"]
+size = Vector2(9, 20)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0cso3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(831, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(27, 3)
+
+[sub_resource type="Gradient" id="Gradient_ir15t"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8brng"]
+gradient = SubResource("Gradient_ir15t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ca42v"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(12, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, -50, 0)
+scale_min = 0.5
+scale_max = 3.0
+color = Color(0, 1, 1, 1)
+color_ramp = SubResource("GradientTexture1D_8brng")
+
+[sub_resource type="Animation" id="Animation_gee14"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1912, 56)]
+}
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+resource_name = "open_door"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1912, 56), Vector2(1912, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtaks"]
+_data = {
+&"RESET": SubResource("Animation_gee14"),
+&"open_door": SubResource("Animation_0tnpc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
+size = Vector2(478, 156)
+
+[node name="game2" type="Node2D" unique_id=834486984]
+script = ExtResource("1_erv2c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=210428025]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("2_5kdtj")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1970973199]
+offset_left = 922.0
+offset_top = 27.0
+offset_right = 1434.0
+offset_bottom = 539.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=711954254]
+handle_input_locally = false
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+script = ExtResource("3_okhi1")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=749293890]
+zoom = Vector2(0.5, 0.5)
+
+[node name="TouchControls" parent="CanvasLayer" unique_id=592206464 instance=ExtResource("4_2eeft")]
+
+[node name="DiedLabel" type="Label" parent="CanvasLayer" unique_id=1252242180]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -106.5
+offset_right = 106.5
+offset_bottom = 59.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_v4v8k")
+theme_override_font_sizes/font_size = 46
+text = "You died."
+horizontal_alignment = 1
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=180716869 instance=ExtResource("6_oibj5")]
+
+[node name="Tracker" parent="CanvasLayer" unique_id=1728551325 instance=ExtResource("7_deeqb")]
+
+[node name="map" parent="." unique_id=1955582401 instance=ExtResource("8_q7h7c")]
+
+[node name="player" parent="." unique_id=1286613055 instance=ExtResource("9_1hpkv")]
+z_index = 5
+position = Vector2(2672, 82)
+collision_layer = 7
+collision_mask = 7
+
+[node name="PointLight2D" type="PointLight2D" parent="player" unique_id=733109757]
+range_layer_min = -1000
+range_layer_max = 1000
+texture = SubResource("GradientTexture2D_lbhrr")
+texture_scale = 1.5
+
+[node name="Crate_Detector" type="Area2D" parent="player" unique_id=960117307]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Crate_Detector" unique_id=1777477921]
+position = Vector2(-1, 10)
+shape = SubResource("RectangleShape2D_qyh6i")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1569459894]
+color = Color(0.50390625, 0.50390625, 0.50390625, 1)
+
+[node name="Killzones" type="Node2D" parent="." unique_id=1563855197]
+
+[node name="BoundaryKillzone" type="Area2D" parent="Killzones" unique_id=745616831]
+position = Vector2(-49, 481)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/BoundaryKillzone" unique_id=854405673]
+shape = SubResource("WorldBoundaryShape2D_0cso3")
+
+[node name="KillzonePool1" type="Area2D" parent="Killzones" unique_id=535386176]
+position = Vector2(952, 340)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzones/KillzonePool1" unique_id=178237729]
+z_index = 5
+position = Vector2(219.5, 23)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Pressure_plates" type="Node2D" parent="." unique_id=1617975671]
+
+[node name="Pressure_plate" parent="Pressure_plates" unique_id=1926350250 instance=ExtResource("10_yam7v")]
+position = Vector2(1834, 104)
+
+[node name="area_plate1" type="Area2D" parent="Pressure_plates/Pressure_plate" unique_id=2003783235]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pressure_plates/Pressure_plate/area_plate1" unique_id=1807644361]
+position = Vector2(0.5, 5.5)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Pressure_plates/Pressure_plate" unique_id=365109053]
+position = Vector2(-217, 65)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
+[node name="Doors" type="Node2D" parent="." unique_id=795861487]
+
+[node name="door" parent="Doors" unique_id=1441176286 instance=ExtResource("11_gokrx")]
+position = Vector2(1912, 56)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Doors/door" unique_id=351812318]
+libraries/ = SubResource("AnimationLibrary_vtaks")
+autoplay = &"RESET"
+
+[node name="Terminal" type="Node2D" parent="." unique_id=877614133]
+position = Vector2(2570, 67)
+
+[node name="Terminal1" type="Sprite2D" parent="Terminal" unique_id=1259864871]
+position = Vector2(8, 16)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("13_k8i0y")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Terminal/Terminal1" unique_id=1213589141]
+position = Vector2(0, -26.666668)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
+[node name="ZoomAreas" type="Node2D" parent="." unique_id=1525256157]
+
+[node name="Area1" type="Area2D" parent="ZoomAreas" unique_id=1580196219]
+position = Vector2(1153, 116)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoomAreas/Area1" unique_id=1787147225]
+position = Vector2(70, -12)
+shape = SubResource("RectangleShape2D_vtaks")
+
+[node name="Items" type="Node2D" parent="." unique_id=1099959363]
+
+[node name="Barrels" type="Node2D" parent="." unique_id=1268378489]
+
+[node name="barrel" parent="Barrels" unique_id=1549306558 groups=["barrels"] instance=ExtResource("13_8brng")]
+position = Vector2(3140, 79)
+scale = Vector2(2, 2)
+
+[connection signal="body_entered" from="player/Crate_Detector" to="." method="_on_crate_detector_body_entered"]
+[connection signal="body_exited" from="player/Crate_Detector" to="." method="_on_crate_detector_body_exited"]
+[connection signal="body_entered" from="Killzones/BoundaryKillzone" to="." method="_on_boundary_killzone_body_entered"]
+[connection signal="body_entered" from="Killzones/KillzonePool1" to="." method="_on_killzone_pool_1_body_entered"]
+[connection signal="body_entered" from="Pressure_plates/Pressure_plate/area_plate1" to="." method="_on_area_plate_1_body_entered"]

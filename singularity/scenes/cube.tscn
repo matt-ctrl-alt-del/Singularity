@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cub5r5xfbnjy8"]
+
+[ext_resource type="Texture2D" uid="uid://lt3r4bye2n4g" path="res://sprites/items/cube/cube1.png" id="1_7ufek"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rbgv"]
+size = Vector2(14, 14)
+
+[node name="cube" type="Area2D" unique_id=1522234622]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=247471452]
+texture = ExtResource("1_7ufek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1688250209]
+shape = SubResource("RectangleShape2D_5rbgv")

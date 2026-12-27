@@ -22,7 +22,7 @@ fill_from = Vector2(0.5, 0.5)
 size = Vector2(14, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnas"]
-size = Vector2(12, 12)
+size = Vector2(14, 14)
 
 [node name="game_terminal" type="Node2D" unique_id=1556862754]
 script = ExtResource("1_q2q5m")
@@ -36,6 +36,8 @@ collision_layer = 5
 collision_mask = 5
 
 [node name="PointLight2D" type="PointLight2D" parent="player_terminal" unique_id=1058822103]
+color = Color(0, 0.2901961, 0.9411765, 1)
+energy = 3.0
 texture = SubResource("GradientTexture2D_q2q5m")
 
 [node name="exit" type="Area2D" parent="." unique_id=1574956091]
@@ -94,6 +96,18 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("6_lrnas")
 theme_override_font_sizes/font_size = 46
 
+[node name="StartLabel" type="Label" parent="CanvasLayer" unique_id=169878487]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("6_lrnas")
+theme_override_font_sizes/font_size = 36
+text = "Find the exit."
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2031471610]
 color = Color(0.32421875, 0.32421875, 0.32421875, 1)
 
@@ -105,6 +119,11 @@ position = Vector2(50, -134)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_terminal/Killzone2" unique_id=118870428]
 shape = SubResource("RectangleShape2D_lrnas")
+
+[node name="PointLight2D" type="PointLight2D" parent="Enemy_terminal" unique_id=587229567]
+color = Color(0.61960787, 0.105882354, 0.105882354, 1)
+energy = 3.0
+texture = SubResource("GradientTexture2D_q2q5m")
 
 [connection signal="body_entered" from="exit" to="." method="_on_exit_body_entered"]
 [connection signal="body_entered" from="Enemy_terminal/Killzone2" to="." method="_on_killzone_2_body_entered"]

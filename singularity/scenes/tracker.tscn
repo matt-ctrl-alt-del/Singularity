@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://bx3487g0b6k4h"]
 
+[ext_resource type="Texture2D" uid="uid://jrmjdt8gral7" path="res://sprites/items/box/box1.png" id="1_dcoxp"]
+[ext_resource type="Texture2D" uid="uid://hvagq3qiv7no" path="res://sprites/items/cone/cone1.png" id="2_2oy2a"]
+[ext_resource type="Texture2D" uid="uid://b8uyo6ovykv5p" path="res://sprites/items/diamond/diamond1.png" id="3_k524b"]
+[ext_resource type="Texture2D" uid="uid://lt3r4bye2n4g" path="res://sprites/items/cube/cube1.png" id="4_2o4v1"]
+
 [node name="Tracker" type="Control" unique_id=1728551325]
 layout_mode = 3
 anchors_preset = 15
@@ -17,8 +22,30 @@ layout_mode = 1
 offset_right = 336.0
 offset_bottom = 64.0
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=320463966]
+[node name="box" type="TextureRect" parent="HBoxContainer" unique_id=320463966]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+texture = ExtResource("1_dcoxp")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="cone" type="TextureRect" parent="HBoxContainer" unique_id=1476669595]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_2oy2a")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="diamond" type="TextureRect" parent="HBoxContainer" unique_id=567914173]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_k524b")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="cube" type="TextureRect" parent="HBoxContainer" unique_id=1470034652]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_2o4v1")
 expand_mode = 1
 stretch_mode = 4

@@ -8,10 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://dymjw67ky64lc" path="res://scenes/touch_controls.tscn" id="4_p57ef"]
 [ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="5_vtaks"]
 [ext_resource type="PackedScene" uid="uid://ckgpgrrk8xqow" path="res://scenes/pause_menu.tscn" id="6_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://bx3487g0b6k4h" path="res://scenes/tracker.tscn" id="7_kvuet"]
 [ext_resource type="PackedScene" uid="uid://dh4jgcujc11f6" path="res://scenes/pressure_plate.tscn" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://dm3br3y5qvul2" path="res://scenes/door.tscn" id="8_gee14"]
 [ext_resource type="Texture2D" uid="uid://gljfev6bvqug" path="res://sprites/terminal.png" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://bek8vrrei0ox" path="res://scenes/waypoint_marker.tscn" id="11_dinhu"]
+[ext_resource type="PackedScene" uid="uid://bip43wwdjyx4k" path="res://scenes/cone.tscn" id="14_trtic"]
+[ext_resource type="PackedScene" uid="uid://ci55od8reww1k" path="res://scenes/box.tscn" id="15_ir15t"]
 
 [sub_resource type="Gradient" id="Gradient_lbhrr"]
 offsets = PackedFloat32Array(0.18023255, 0.74418604)
@@ -29,6 +32,29 @@ size = Vector2(831, 100)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
 size = Vector2(27, 3)
+
+[sub_resource type="Gradient" id="Gradient_ir15t"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ca42v"]
+gradient = SubResource("Gradient_ir15t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ca42v"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(12, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, -50, 0)
+scale_min = 0.5
+scale_max = 3.0
+color = Color(0, 1, 1, 1)
+color_ramp = SubResource("GradientTexture1D_ca42v")
 
 [sub_resource type="Animation" id="Animation_gee14"]
 length = 0.001
@@ -73,6 +99,15 @@ size = Vector2(64.00006, 76)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
 size = Vector2(478, 156)
 
+[sub_resource type="Gradient" id="Gradient_ffvlc"]
+offsets = PackedFloat32Array(0.09883721, 0.70348835)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ir15t"]
+gradient = SubResource("Gradient_ffvlc")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="game" type="Node2D" unique_id=834486984]
 script = ExtResource("1_uwrxv")
 
@@ -112,6 +147,8 @@ text = "You died."
 horizontal_alignment = 1
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=180716869 instance=ExtResource("6_kvpfn")]
+
+[node name="Tracker" parent="CanvasLayer" unique_id=1728551325 instance=ExtResource("7_kvuet")]
 
 [node name="map" parent="." unique_id=1955582401 instance=ExtResource("2_lnu2h")]
 
@@ -163,6 +200,10 @@ collision_mask = 4
 position = Vector2(0.5, 5.5)
 shape = SubResource("RectangleShape2D_u5sy4")
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Pressure_plates/Pressure_plate" unique_id=365109053]
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
 [node name="Doors" type="Node2D" parent="." unique_id=795861487]
 
 [node name="door" parent="Doors" unique_id=1441176286 instance=ExtResource("8_gee14")]
@@ -193,6 +234,11 @@ shape = SubResource("RectangleShape2D_0tnpc")
 [node name="Waypoint_Marker" parent="Terminal/Terminal1" unique_id=514037589 instance=ExtResource("11_dinhu")]
 z_index = 5
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Terminal/Terminal1" unique_id=1213589141]
+position = Vector2(0, -26.666668)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
 [node name="ZoomAreas" type="Node2D" parent="." unique_id=1525256157]
 
 [node name="Area1" type="Area2D" parent="ZoomAreas" unique_id=1580196219]
@@ -202,9 +248,47 @@ position = Vector2(1153, 116)
 position = Vector2(70, -12)
 shape = SubResource("RectangleShape2D_vtaks")
 
+[node name="Items" type="Node2D" parent="." unique_id=1099959363]
+
+[node name="box" parent="Items" unique_id=110334865 instance=ExtResource("15_ir15t")]
+position = Vector2(1223, 106)
+collision_layer = 4
+collision_mask = 4
+
+[node name="PointLight2D" type="PointLight2D" parent="Items/box" unique_id=1185749977]
+z_index = 5
+color = Color(0, 1, 1, 1)
+range_layer_min = -1000
+range_layer_max = 1000
+texture = SubResource("GradientTexture2D_ir15t")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Items/box" unique_id=65243445]
+position = Vector2(-1, 5)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
+[node name="cone" parent="Items" unique_id=1779972787 instance=ExtResource("14_trtic")]
+position = Vector2(1656, -136)
+collision_layer = 4
+collision_mask = 4
+
+[node name="PointLight2D" type="PointLight2D" parent="Items/cone" unique_id=1226348917]
+z_index = 5
+color = Color(0, 1, 1, 1)
+range_layer_min = -1000
+range_layer_max = 1000
+texture = SubResource("GradientTexture2D_ir15t")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Items/cone" unique_id=1876070724]
+position = Vector2(-1, 7)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_ca42v")
+
 [connection signal="body_entered" from="Killzones/BoundaryKillzone" to="." method="_on_boundary_killzone_body_entered"]
 [connection signal="body_entered" from="Killzones/KillzonePool1" to="." method="_on_killzone_pool_1_body_entered"]
 [connection signal="body_entered" from="Pressure_plates/Pressure_plate/area_plate1" to="." method="_on_area_plate_1_body_entered"]
 [connection signal="body_entered" from="Terminal/Terminal1/area_terminal1" to="." method="_on_area_terminal_1_body_entered"]
 [connection signal="body_entered" from="ZoomAreas/Area1" to="." method="_on_area_1_body_entered"]
 [connection signal="body_exited" from="ZoomAreas/Area1" to="." method="_on_area_1_body_exited"]
+[connection signal="body_entered" from="Items/box" to="." method="_on_box_body_entered"]
+[connection signal="body_entered" from="Items/cone" to="." method="_on_cone_body_entered"]

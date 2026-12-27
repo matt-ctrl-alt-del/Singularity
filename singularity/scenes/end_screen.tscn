@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dk8b18brxbamf" path="res://scripts/end_screen.gd" id="1_kq7ac"]
 [ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="2_6e1uj"]
 [ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="3_jc7ji"]
+[ext_resource type="Texture2D" uid="uid://foad2rqs51w" path="res://sprites/ui/main_menu_singularity-Sheet.png" id="4_87vmq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jc7ji"]
 
@@ -23,6 +24,35 @@ vertical = true
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g44xs"]
 content_margin_left = 10.0
 vertical = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g44xs"]
+atlas = ExtResource("4_87vmq")
+region = Rect2(0, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj8vg"]
+atlas = ExtResource("4_87vmq")
+region = Rect2(1152, 0, 1152, 648)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plosh"]
+atlas = ExtResource("4_87vmq")
+region = Rect2(2304, 0, 1152, 648)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4j4el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g44xs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj8vg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plosh")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="End_screen" type="Control" unique_id=685085113]
 layout_mode = 3
@@ -53,6 +83,7 @@ offset_bottom = 61.0
 grow_vertical = 2
 
 [node name="Restart" type="Button" parent="VBoxContainer" unique_id=1965328194]
+z_index = 1
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_6e1uj")
 theme_override_font_sizes/font_size = 46
@@ -63,6 +94,7 @@ text = "Restart"
 alignment = 0
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1936844892]
+z_index = 1
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_6e1uj")
 theme_override_font_sizes/font_size = 46
@@ -97,6 +129,24 @@ theme_override_font_sizes/font_size = 64
 text = "thank you for 
 playing!"
 horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=876107875]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=997530216]
+sprite_frames = SubResource("SpriteFrames_4j4el")
+autoplay = "default"
 
 [connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

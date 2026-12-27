@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bip43wwdjyx4k"]
+
+[ext_resource type="Texture2D" uid="uid://hvagq3qiv7no" path="res://sprites/items/cone/cone1.png" id="1_04qlx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htnpy"]
+size = Vector2(16, 16)
+
+[node name="cone" type="Area2D" unique_id=1779972787]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2143281288]
+texture = ExtResource("1_04qlx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1316572793]
+shape = SubResource("RectangleShape2D_htnpy")

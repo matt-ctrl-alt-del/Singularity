@@ -7,6 +7,29 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g8tos"]
 size = Vector2(16, 16)
 
+[sub_resource type="Gradient" id="Gradient_pu4mq"]
+colors = PackedColorArray(0.011764706, 0.11372549, 0.7921569, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hp6xf"]
+gradient = SubResource("Gradient_pu4mq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pu4mq"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(7, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, -50, 0)
+scale_min = 0.5
+scale_max = 3.0
+color = Color(0.011764706, 0.11372549, 0.7921569, 1)
+color_ramp = SubResource("GradientTexture1D_hp6xf")
+
 [node name="player_terminal" type="CharacterBody2D" unique_id=1424088914]
 modulate = Color(0.713448, 0.6889683, 1, 1)
 script = ExtResource("1_g8tos")
@@ -16,6 +39,7 @@ modulate = Color(0.37254903, 0.18431373, 0.8352941, 1)
 texture = ExtResource("1_03kth")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=878660676]
+visible = false
 shape = SubResource("RectangleShape2D_g8tos")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1586082564]
@@ -41,3 +65,6 @@ hit_from_inside = true
 position = Vector2(0, 8)
 target_position = Vector2(0, 8)
 hit_from_inside = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1843167491]
+process_material = SubResource("ParticleProcessMaterial_pu4mq")
