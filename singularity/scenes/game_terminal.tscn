@@ -9,12 +9,12 @@
 [ext_resource type="Script" uid="uid://xio1jepnpan" path="res://scripts/sub_viewport_terminal.gd" id="7_t4cnt"]
 [ext_resource type="PackedScene" uid="uid://b5vm18yfgbufg" path="res://scenes/enemy_terminal.tscn" id="8_4qj12"]
 
-[sub_resource type="Gradient" id="Gradient_q2q5m"]
+[sub_resource type="Gradient" id="Gradient_4qj12"]
 offsets = PackedFloat32Array(0.20930232, 0.71511626)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_q2q5m"]
-gradient = SubResource("Gradient_q2q5m")
+gradient = SubResource("Gradient_4qj12")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 

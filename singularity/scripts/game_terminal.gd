@@ -19,7 +19,7 @@ func _on_exit_body_entered(body: Node2D) -> void:
 	await get_tree().create_timer(2.0).timeout
 	$CanvasLayer/Water_transition.show()
 	$CanvasLayer/Water_transition/AnimatedSprite2D.play("transparent_fade_in")
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/game2.tscn")
 
 func _on_killzone_2_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

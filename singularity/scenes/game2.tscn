@@ -11,8 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://bq8urncd6rbcl" path="res://scenes/player.tscn" id="9_1hpkv"]
 [ext_resource type="PackedScene" uid="uid://dh4jgcujc11f6" path="res://scenes/pressure_plate.tscn" id="10_yam7v"]
 [ext_resource type="PackedScene" uid="uid://dm3br3y5qvul2" path="res://scenes/door.tscn" id="11_gokrx"]
+[ext_resource type="PackedScene" uid="uid://bek8vrrei0ox" path="res://scenes/waypoint_marker.tscn" id="12_lv1cq"]
 [ext_resource type="PackedScene" uid="uid://c4rye1dmjjysk" path="res://scenes/barrel.tscn" id="13_8brng"]
+[ext_resource type="PackedScene" uid="uid://cub5r5xfbnjy8" path="res://scenes/cube.tscn" id="13_erv2c"]
 [ext_resource type="Texture2D" uid="uid://gljfev6bvqug" path="res://sprites/terminal.png" id="13_k8i0y"]
+[ext_resource type="PackedScene" uid="uid://cb0a2akiib1ij" path="res://scenes/wind_area.tscn" id="14_w330p"]
 
 [sub_resource type="Gradient" id="Gradient_lbhrr"]
 offsets = PackedFloat32Array(0.18023255, 0.74418604)
@@ -97,6 +100,32 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtaks"]
 size = Vector2(478, 156)
 
+[sub_resource type="Gradient" id="Gradient_5kdtj"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ca42v"]
+gradient = SubResource("Gradient_5kdtj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_okhi1"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(12, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, -50, 0)
+scale_min = 0.5
+scale_max = 3.0
+color = Color(0, 1, 1, 1)
+color_ramp = SubResource("GradientTexture1D_ca42v")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5kdtj"]
+size = Vector2(55, 36)
+
 [node name="game2" type="Node2D" unique_id=834486984]
 script = ExtResource("1_erv2c")
 
@@ -139,13 +168,25 @@ horizontal_alignment = 1
 
 [node name="Tracker" parent="CanvasLayer" unique_id=1728551325 instance=ExtResource("7_deeqb")]
 
+[node name="EndLabel" type="Label" parent="CanvasLayer" unique_id=449558438]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_v4v8k")
+theme_override_font_sizes/font_size = 46
+text = "welcome aboard!"
+horizontal_alignment = 1
+
 [node name="map" parent="." unique_id=1955582401 instance=ExtResource("8_q7h7c")]
 
 [node name="player" parent="." unique_id=1286613055 instance=ExtResource("9_1hpkv")]
 z_index = 5
-position = Vector2(2672, 82)
+position = Vector2(3062, 81)
 collision_layer = 7
-collision_mask = 7
 
 [node name="PointLight2D" type="PointLight2D" parent="player" unique_id=733109757]
 range_layer_min = -1000
@@ -153,11 +194,11 @@ range_layer_max = 1000
 texture = SubResource("GradientTexture2D_lbhrr")
 texture_scale = 1.5
 
-[node name="Crate_Detector" type="Area2D" parent="player" unique_id=960117307]
+[node name="Barrel_Detector" type="Area2D" parent="player" unique_id=960117307]
 collision_layer = 3
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Crate_Detector" unique_id=1777477921]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/Barrel_Detector" unique_id=1777477921]
 position = Vector2(-1, 10)
 shape = SubResource("RectangleShape2D_qyh6i")
 
@@ -235,14 +276,51 @@ shape = SubResource("RectangleShape2D_vtaks")
 
 [node name="Items" type="Node2D" parent="." unique_id=1099959363]
 
+[node name="cube" parent="Items" unique_id=1522234622 instance=ExtResource("13_erv2c")]
+position = Vector2(3646, -119)
+
+[node name="Waypoint_Marker" parent="Items/cube" unique_id=1322122296 instance=ExtResource("12_lv1cq")]
+z_index = 5
+position = Vector2(0, -20)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Items/cube" unique_id=575882774]
+position = Vector2(-1, 4.000004)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_okhi1")
+
 [node name="Barrels" type="Node2D" parent="." unique_id=1268378489]
 
 [node name="barrel" parent="Barrels" unique_id=1549306558 groups=["barrels"] instance=ExtResource("13_8brng")]
 position = Vector2(3140, 79)
-scale = Vector2(2, 2)
+scale = Vector2(1e-05, 1e-05)
 
-[connection signal="body_entered" from="player/Crate_Detector" to="." method="_on_crate_detector_body_entered"]
-[connection signal="body_exited" from="player/Crate_Detector" to="." method="_on_crate_detector_body_exited"]
+[node name="WindAreas" type="Node2D" parent="." unique_id=437588829]
+
+[node name="wind_area" parent="WindAreas" unique_id=292628989 instance=ExtResource("14_w330p")]
+position = Vector2(3492, 88)
+speed = Vector2(0, -65)
+
+[node name="wind_area2" parent="WindAreas" unique_id=1809955219 instance=ExtResource("14_w330p")]
+position = Vector2(3052, -40)
+speed = Vector2(0, -55)
+
+[node name="wind_area3" parent="WindAreas" unique_id=939669316 instance=ExtResource("14_w330p")]
+position = Vector2(3776, -120)
+speed = Vector2(0, -160)
+
+[node name="exit" type="Area2D" parent="." unique_id=118494033]
+position = Vector2(4214, -443)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=565881134]
+position = Vector2(17.5, 8)
+shape = SubResource("RectangleShape2D_5kdtj")
+
+[connection signal="body_entered" from="player/Barrel_Detector" to="." method="_on_barrel_detector_body_entered"]
+[connection signal="body_exited" from="player/Barrel_Detector" to="." method="_on_barrel_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/BoundaryKillzone" to="." method="_on_boundary_killzone_body_entered"]
 [connection signal="body_entered" from="Killzones/KillzonePool1" to="." method="_on_killzone_pool_1_body_entered"]
 [connection signal="body_entered" from="Pressure_plates/Pressure_plate/area_plate1" to="." method="_on_area_plate_1_body_entered"]
+[connection signal="body_entered" from="Items/cube" to="." method="_on_cube_body_entered"]
+[connection signal="body_entered" from="exit" to="." method="_on_exit_body_entered"]

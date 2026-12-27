@@ -36,7 +36,7 @@ size = Vector2(27, 3)
 [sub_resource type="Gradient" id="Gradient_ir15t"]
 colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ca42v"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ir15t"]
 gradient = SubResource("Gradient_ir15t")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ca42v"]
@@ -54,7 +54,7 @@ gravity = Vector3(0, -50, 0)
 scale_min = 0.5
 scale_max = 3.0
 color = Color(0, 1, 1, 1)
-color_ramp = SubResource("GradientTexture1D_ca42v")
+color_ramp = SubResource("GradientTexture1D_ir15t")
 
 [sub_resource type="Animation" id="Animation_gee14"]
 length = 0.001
