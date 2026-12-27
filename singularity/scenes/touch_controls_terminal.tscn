@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://7melnb0rmkiq" path="res://sprites/ui/touch_controls/icon_jump.png" id="3_lokh1"]
 [ext_resource type="Texture2D" uid="uid://bcu0skojo0jm5" path="res://sprites/ui/touch_controls/icon_crouch.png" id="4_ej3gr"]
 
-[node name="TouchControls" type="CanvasLayer" unique_id=592206464]
+[node name="TouchControlsTerminal" type="CanvasLayer" unique_id=592206464]
 
 [node name="Left" type="TouchScreenButton" parent="." unique_id=666102338]
 position = Vector2(100, 500)

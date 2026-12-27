@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crnqjt4dkvbk7"
+path="res://.godot/imported/Computer Startup Chime Sound Effect.mp3-97f82c677e548d72d2053e2148e3592b.mp3str"
+
+[deps]
+
+source_file="res://resources/audio/Computer Startup Chime Sound Effect.mp3"
+dest_files=["res://.godot/imported/Computer Startup Chime Sound Effect.mp3-97f82c677e548d72d2053e2148e3592b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

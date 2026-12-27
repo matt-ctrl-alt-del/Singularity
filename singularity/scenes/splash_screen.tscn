@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://d0xjhpqqmids5" path="res://sprites/ui/wakeup_ver2.png" id="2_hsxvm"]
 [ext_resource type="Texture2D" uid="uid://biqvelkdb3mb2" path="res://sprites/ui/matt_not_found_splash-Sheet.png" id="3_vbcv6"]
 [ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="5_vbcv6"]
+[ext_resource type="AudioStream" uid="uid://crnqjt4dkvbk7" path="res://resources/audio/Computer Startup Chime Sound Effect.mp3" id="6_a2ut7"]
+[ext_resource type="AudioStream" uid="uid://dr5fg8gwj3tpi" path="res://resources/audio/xomxomski-alarm-ringtone-595811.mp3" id="7_5osyx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2ut7"]
 atlas = ExtResource("2_3mj2l")
@@ -165,3 +167,11 @@ texture = ExtResource("2_hsxvm")
 
 [node name="Water_transition" parent="." unique_id=1423329326 instance=ExtResource("5_vbcv6")]
 layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=843579156]
+stream = ExtResource("6_a2ut7")
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1688924319]
+stream = ExtResource("7_5osyx")
+autoplay = true

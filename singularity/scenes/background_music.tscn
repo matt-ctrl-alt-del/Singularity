@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://7wf2cal777gn"]
+
+[ext_resource type="AudioStream" uid="uid://cyp6l2qhaarj5" path="res://resources/audio/main_bg_music.wav" id="1_0rulj"]
+
+[node name="Background_music" type="AudioStreamPlayer" unique_id=949649334]
+process_mode = 3
+stream = ExtResource("1_0rulj")
+autoplay = true
