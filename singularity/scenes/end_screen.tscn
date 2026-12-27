@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://craxxvmlhp8bn"]
+
+[ext_resource type="Script" uid="uid://dk8b18brxbamf" path="res://scripts/end_screen.gd" id="1_kq7ac"]
+[ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="2_6e1uj"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="3_jc7ji"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jc7ji"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_jc7ji"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_6e1uj"]
+content_margin_left = 10.0
+vertical = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_87vmq"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_plosh"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g44xs"]
+content_margin_left = 10.0
+vertical = true
+
+[node name="End_screen" type="Control" unique_id=685085113]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kq7ac")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=230999606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1145783388]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -61.0
+offset_right = 253.0
+offset_bottom = 61.0
+grow_vertical = 2
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=1965328194]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jc7ji")
+theme_override_styles/pressed = SubResource("StyleBoxLine_jc7ji")
+theme_override_styles/hover = SubResource("StyleBoxLine_6e1uj")
+text = "Restart"
+alignment = 0
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1936844892]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxEmpty_87vmq")
+theme_override_styles/pressed = SubResource("StyleBoxLine_plosh")
+theme_override_styles/hover = SubResource("StyleBoxLine_g44xs")
+text = "Quit"
+alignment = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1243459616]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("3_jc7ji")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=376297396]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=359988377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6e1uj")
+theme_override_font_sizes/font_size = 64
+text = "thank you for 
+playing!"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -1,5 +1,29 @@
 [gd_scene format=3 uid="uid://dwvqqhfwm5l5e"]
 
+[ext_resource type="Script" uid="uid://can54c6nn6xqk" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://djmlcuxxq1y7" path="res://resources/font/spaceline/Spaceline PersonalUseOnly.ttf" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://b00rkdb3cmqut" path="res://scenes/water_transition.tscn" id="3_bqqt6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6cm7"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ekxnf"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_bqqt6"]
+content_margin_left = 10.0
+vertical = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wu84c"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8ln24"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rtw2f"]
+content_margin_left = 10.0
+vertical = true
+
 [node name="main_menu" type="Control" unique_id=459397936]
 layout_mode = 3
 anchors_preset = 15
@@ -7,16 +31,52 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ekxnf")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1319196398]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -84.0
+offset_right = 255.0
+offset_bottom = 84.0
+grow_vertical = 2
 
 [node name="Play" type="Button" parent="VBoxContainer" unique_id=282406499]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxLine_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxLine_bqqt6")
+text = "Play"
+alignment = 0
 
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=288655489]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wu84c")
+theme_override_styles/pressed = SubResource("StyleBoxLine_8ln24")
+theme_override_styles/hover = SubResource("StyleBoxLine_rtw2f")
+text = "Quit"
+alignment = 0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=120342203]
+
+[node name="Water_transition" parent="CanvasLayer" unique_id=1423329326 instance=ExtResource("3_bqqt6")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=750955382]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

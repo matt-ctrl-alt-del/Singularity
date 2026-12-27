@@ -214,6 +214,28 @@ gravity = Vector3(0, -50, 0)
 scale_max = 2.0
 color_ramp = SubResource("GradientTexture1D_qhqgy")
 
+[sub_resource type="Gradient" id="Gradient_qhqgy"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dqkch"]
+gradient = SubResource("Gradient_qhqgy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vbcv6"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(8, 1, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.0728835e-05
+angle_max = 180.00002
+gravity = Vector3(0, 98, 0)
+scale_min = 0.25
+scale_max = 2.5
+color_ramp = SubResource("GradientTexture1D_dqkch")
+
 [node name="player" type="CharacterBody2D" unique_id=1286613055]
 script = ExtResource("1_3vyb7")
 
@@ -234,3 +256,11 @@ position = Vector2(0, 16)
 process_material = SubResource("ParticleProcessMaterial_qhqgy")
 
 [node name="DeathAudio" type="AudioStreamPlayer" parent="." unique_id=737679821]
+
+[node name="Jump_particles" type="GPUParticles2D" parent="." unique_id=1291243455]
+z_index = -1
+position = Vector2(0, 15)
+emitting = false
+amount = 20
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_vbcv6")

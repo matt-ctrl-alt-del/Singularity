@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = input_x * get_player_speed()
 	
 	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		$".".jump_particles()
 		velocity.y = jump_height
 	
 	velocity.y += gravity if wind_velocity.y == 0.0 else 0.0
@@ -72,3 +73,6 @@ func play_intro():
 	await get_tree().create_timer(1.0).timeout
 	get_tree().paused = false
 	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
+
+func jump_particles():
+	$Jump_particles.emitting = true
