@@ -98,6 +98,8 @@ theme_override_font_sizes/font_size = 46
 color = Color(0.32421875, 0.32421875, 0.32421875, 1)
 
 [node name="Enemy_terminal" parent="." unique_id=1217406692 instance=ExtResource("8_4qj12")]
+z_index = 1
+position = Vector2(50, -134)
 
 [node name="Killzone2" type="Area2D" parent="Enemy_terminal" unique_id=622469742]
 
